@@ -220,6 +220,10 @@ footer a{color:#fff}
 .qty label>span{white-space:nowrap}.qty label>span span{display:inline}
 </style>
 
+<!-- Google Analytics (TEST G-6B5TZ8VMBK) + رحلة العميلة برقم مجهول -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B5TZ8VMBK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6B5TZ8VMBK',{page_title:'JO landing'});</script>
+<script src="mm-journey-lp.js"></script>
 <!-- Meta Pixel: PageView + ViewContent + Contact (WhatsApp click). No purchase event on this page. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -269,7 +273,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
         <a class="btn btn-wa btn-send" id="wabtn" href="#" target="_blank" rel="noopener">💬 تواصلي معنا واتساب</a>
         <p class="wanum">رقم المتجر: <a class="js-wanum" href="#" target="_blank" rel="noopener" dir="ltr">+966 59 606 4997</a></p>
         <div class="cod"><span>ما تدفعين شي الحين</span><span>نأكد طلبك على الواتساب</span><span>توصيل لباب البيت</span></div>
-        <p class="mainstore"><b>متجرنا الرئيسي:</b> للوصول للمتجر الرئيسي <a href="https://mishmash-sa.com">انقري هنا</a></p>
+        <p class="mainstore"><b>متجرنا الرئيسي:</b> للوصول للمتجر الرئيسي <a href="https://mishmash-sa.com/?utm_source=lp-jo&amp;utm_medium=referral&amp;utm_content=jo-main-store-link">انقري هنا</a></p>
       </div>
     </div>
   </div>
@@ -463,7 +467,8 @@ var REVS=[
   var wb=document.getElementById('wabtn');function setwa(){wb.href=wa()}
   f.addEventListener('change',setwa);setwa();
   each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum');if(t&&window.fbq)fbq('track','Contact',{value:price(),currency:'JOD'})});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD'});if(window.mmTrack)mmTrack('mm_whatsapp_click',{mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'?'button':'number'})});
+  document.querySelectorAll('.mainstore a').forEach(function(a){a.addEventListener('click',function(){if(window.mmTrack)mmTrack('mm_main_store_click',{})})});
 
   /* swipe stack (reviews + photos) */
   function stack(st,n,render,cnt,nb,pb){
