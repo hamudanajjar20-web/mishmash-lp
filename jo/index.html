@@ -93,6 +93,8 @@ section{padding:52px 0}
 .total b{font-family:var(--f-head);font-size:22px;color:var(--red)}
 .order .btn{width:100%}
 .cod{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.wanum{text-align:center;margin:10px 0 0;font-size:15px;color:var(--muted)}.wanum a{color:var(--primary);font-weight:700}
+.mainstore{text-align:center;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--text)}.mainstore a{color:var(--primary);font-weight:700;text-decoration:underline}
 .cod span::before{content:"✓";color:var(--primary);font-weight:700;margin-inline-end:5px}
 
 /* reviews swipe */
@@ -255,26 +257,18 @@ fbq('init','1687034512985984');fbq('track','PageView');
         <li><span>🤍</span>يناسب الحامل والمرضع</li>
       </ul>
 
-      <form class="order" id="order" novalidate>
-        <h3>اطلبي الحين وادفعي عند الاستلام</h3>
+      <div class="order" id="order">
+        <h3>للطلب أو الاستفسار تواصلي معنا واتساب</h3>
         <div class="qty">
           <label><i class="tag">الكورس الكامل</i><input type="radio" name="q" value="2" checked><b>عبوة 200 مل</b><span><span class="js-p1">17</span> د.أ</span><small>كورس شهرين</small></label>
           <label><input type="radio" name="q" value="1"><b>عبوة 100 مل</b><span><span class="js-p2">9</span> د.أ</span><small>تكفي شهر</small></label>
         </div>
-        <div class="f">
-          <input id="fn" name="name" placeholder="الاسم" autocomplete="name" required>
-          <input id="fp" name="phone" type="tel" inputmode="tel" placeholder="رقم الجوال (07XXXXXXXX)" autocomplete="tel" required>
-          <select id="fc" name="city" required>
-            <option value="">المحافظة</option>
-            <option>عمّان</option><option>إربد</option><option>الزرقاء</option><option>البلقاء (السلط)</option><option>مأدبا</option><option>جرش</option><option>عجلون</option><option>المفرق</option><option>الكرك</option><option>الطفيلة</option><option>معان</option><option>العقبة</option>
-          </select>
-          <input id="fa" name="addr" placeholder="المنطقة والعنوان" autocomplete="street-address" required>
-        </div>
         <div class="total"><span>المجموع (التوصيل مجاني)</span><b><span id="tot">17</span> د.أ</b></div>
-        <button class="btn btn-send" type="submit" id="sendbtn">إرسال الطلب</button>
-        <div class="cod"><span>ما تدفعين شي الحين</span><span>نتواصل معك ونأكد الطلب</span><span>توصيل لباب البيت</span></div>
-      </form>
-      <div class="done" id="done" hidden><div class="ok">✓</div><h3>تم إرسال الطلب بنجاح ✅</h3><p>شكراً <b id="dn"></b>، فريق مشماش بيتواصل معك على جوالك قريب يأكد الطلب، والدفع عند الاستلام.</p><a class="btn btn-wa" id="dwa" href="#" target="_blank" rel="noopener">تبين تسرّعين؟ أرسلي طلبك واتساب</a></div>
+        <a class="btn btn-wa btn-send" id="wabtn" href="#" target="_blank" rel="noopener">💬 تواصلي معنا واتساب</a>
+        <p class="wanum">رقم المتجر: <a class="js-wanum" href="#" target="_blank" rel="noopener" dir="ltr">+966 59 606 4997</a></p>
+        <div class="cod"><span>ما تدفعين شي الحين</span><span>نأكد طلبك على الواتساب</span><span>توصيل لباب البيت</span></div>
+        <p class="mainstore"><b>متجرنا الرئيسي:</b> للوصول للمتجر الرئيسي <a href="https://mishmash-sa.com">انقري هنا</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -371,7 +365,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
   <div class="wrap">
     <div class="sec-h"><h2 id="f-h">أسئلتكم قبل الطلب</h2></div>
     <div class="faq">
-      <details><summary>كيف أطلب؟</summary><div class="a">عبّي الاسم والجوال والمحافظة والعنوان، واضغطي «إرسال الطلب». يوصلنا طلبك على طول ونتواصل معك نأكده، والدفع عند الاستلام.</div></details>
+      <details><summary>كيف أطلب؟</summary><div class="a">اختاري العبوة واضغطي «تواصلي معنا واتساب»، وأرسلي لنا اسمك ومحافظتك وعنوانك ونأكد طلبك، والدفع عند الاستلام.</div></details>
       <details><summary>متى أدفع؟</summary><div class="a">عند الاستلام. ما تدفعين أي شي قبل ما يوصلك الطلب.</div></details>
       <details><summary>كم التوصيل؟</summary><div class="a">التوصيل مجاني لكل محافظات الأردن.</div></details>
       <details><summary>متى ألاحظ الفرق؟</summary><div class="a">أغلب عميلاتنا يلاحظن إن التساقط خف من أول أسبوع، والفرق يكمل خلال الشهر الأول. والكورس الكامل شهرين.</div></details>
@@ -455,25 +449,11 @@ var REVS=[
   function price(){return q()==='2'?CFG.p1:CFG.p2}
   function sync(){var big=q()==='2';tot.textContent=price();document.getElementById('pmain').textContent=price();document.getElementById('bbp').textContent=price();document.getElementById('psub').textContent=big?'عبوة 200 مل · كورس شهرين':'عبوة 100 مل · تكفي شهر';document.getElementById('pbadge').textContent=big?'عبوة 200 مل':'عبوة 100 مل'}
   f.addEventListener('change',sync);sync();
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var bad=null;['fn','fp','fc','fa'].forEach(function(id){var el=document.getElementById(id),v=el.value.trim(),ok=v.length>1;
-      if(id==='fp')ok=/^(\+?962|0)?7[789]\d{7}$/.test(v.replace(/[\s-]/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}));
-      el.classList.toggle('err',!ok);if(!ok&&!bad)bad=el});
-    if(bad){bad.focus();return}
-    var msg='السلام عليكم، أبي أطلب ZERO.10\n'+
-      '• الكمية: '+(q()==='2'?'عبوة 200 مل (كورس شهرين)':'عبوة 100 مل (شهر)')+'\n'+
-      '• المجموع: '+price()+' د.أ (التوصيل مجاني، الدفع عند الاستلام)\n'+
-      '• الاسم: '+document.getElementById('fn').value.trim()+'\n'+
-      '• الجوال: '+document.getElementById('fp').value.trim()+'\n'+
-      '• المحافظة: '+document.getElementById('fc').value+'\n'+
-      '• العنوان: '+document.getElementById('fa').value.trim();
-    if(CFG.sheet){try{var u=new URLSearchParams(location.search),d=new URLSearchParams({name:document.getElementById('fn').value.trim(),phone:document.getElementById('fp').value.trim(),city:document.getElementById('fc').value,addr:document.getElementById('fa').value.trim(),size:q()==='2'?'200 مل':'100 مل',price:price(),src:u.get('utm_source')||u.get('utm_campaign')||'direct'});
-      fetch(CFG.sheet,{method:'POST',mode:'no-cors',body:d,keepalive:true}).catch(function(){try{navigator.sendBeacon&&navigator.sendBeacon(CFG.sheet,d)}catch(e){}})}catch(e){try{navigator.sendBeacon(CFG.sheet,d)}catch(x){}}}
-    if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD'});
-    document.getElementById('dn').textContent=document.getElementById('fn').value.trim();document.getElementById('dwa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg);
-    f.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.scrollIntoView({behavior:'smooth',block:'center'});
-  });
+  function wa(){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أطلب ZERO.10 '+(q()==='2'?'عبوة 200 مل (كورس شهرين)':'عبوة 100 مل (شهر)')+' بـ'+price()+' د.أ للأردن')}
+  var wb=document.getElementById('wabtn');function setwa(){wb.href=wa()}
+  f.addEventListener('change',setwa);setwa();
+  each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum');if(t&&window.fbq)fbq('track','Contact',{value:price(),currency:'JOD'})});
 
   /* swipe stack (reviews + photos) */
   function stack(st,n,render,cnt,nb,pb){
