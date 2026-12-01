@@ -467,7 +467,7 @@ var REVS=[
   var wb=document.getElementById('wabtn');function setwa(){wb.href=wa()}
   f.addEventListener('change',setwa);setwa();
   each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD'});if(window.mmTrack)mmTrack('mm_whatsapp_click',{mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'?'button':'number'})});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product'});if(window.mmTrack)mmTrack('mm_whatsapp_click',{mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'?'button':'number'})});
   document.querySelectorAll('.mainstore a').forEach(function(a){a.addEventListener('click',function(){if(window.mmTrack)mmTrack('mm_main_store_click',{})})});
 
   /* swipe stack (reviews + photos) */
