@@ -93,6 +93,7 @@ section{padding:52px 0}
 .total b{font-family:var(--f-head);font-size:22px;color:var(--red)}
 .order .btn{width:100%}
 .cod{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chs .btn{width:100%;padding:12px 10px;font-size:16px}.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff}
 .wanum{text-align:center;margin:10px 0 0;font-size:15px;color:var(--muted)}.wanum a{color:var(--primary);font-weight:700}
 .mainstore{text-align:center;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--text)}.mainstore a{color:var(--primary);font-weight:700;text-decoration:underline}
 .cod span::before{content:"✓";color:var(--primary);font-weight:700;margin-inline-end:5px}
@@ -264,13 +265,13 @@ fbq('init','1687034512985984');fbq('track','PageView');
       </ul>
 
       <div class="order" id="order">
-        <h3>للطلب أو الاستفسار تواصلي معنا واتساب</h3>
+        <h3>للطلب أو الاستفسار تواصلي معنا واتساب أو خاص إنستقرام</h3>
         <div class="qty">
           <label><i class="tag">الكورس الكامل</i><input type="radio" name="q" value="2" checked><b>عبوة 200 مل</b><span><span class="js-p1">17</span> د.أ</span><small>كورس شهرين</small></label>
           <label><input type="radio" name="q" value="1"><b>عبوة 100 مل</b><span><span class="js-p2">9</span> د.أ</span><small>تكفي شهر</small></label>
         </div>
         <div class="total"><span>المجموع (التوصيل مجاني)</span><b><span id="tot">17</span> د.أ</b></div>
-        <a class="btn btn-wa btn-send" id="wabtn" href="#" target="_blank" rel="noopener">💬 تواصلي معنا واتساب</a>
+        <div class="chs"><a class="btn btn-wa btn-send" id="wabtn" href="#" target="_blank" rel="noopener">💬 واتساب</a><a class="btn btn-ig" id="igbtn" href="https://ig.me/m/mishmash.saudi" target="_blank" rel="noopener">📩 خاص إنستقرام</a></div>
         <p class="wanum">رقم المتجر: <a class="js-wanum" href="#" target="_blank" rel="noopener" dir="ltr">+966 59 606 4997</a></p>
         <div class="cod"><span>ما تدفعين شي الحين</span><span>نأكد طلبك على الواتساب</span><span>توصيل لباب البيت</span></div>
         <p class="mainstore"><b>متجرنا الرئيسي:</b> للوصول للمتجر الرئيسي <a href="https://mishmash-sa.com/?utm_source=lp-jo&amp;utm_medium=referral&amp;utm_content=jo-main-store-link">انقري هنا</a></p>
@@ -379,7 +380,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
   <div class="wrap">
     <div class="sec-h"><h2 id="f-h">أسئلتكم قبل الطلب</h2></div>
     <div class="faq">
-      <details><summary>كيف أطلب؟</summary><div class="a">اختاري العبوة واضغطي «تواصلي معنا واتساب»، وأرسلي لنا اسمك ومحافظتك وعنوانك ونأكد طلبك، والدفع عند الاستلام.</div></details>
+      <details><summary>كيف أطلب؟</summary><div class="a">اختاري العبوة وتواصلي معنا واتساب أو خاص إنستقرام، وأرسلي لنا اسمك ومحافظتك وعنوانك ونأكد طلبك، والدفع عند الاستلام.</div></details>
       <details><summary>متى أدفع؟</summary><div class="a">عند الاستلام. ما تدفعين أي شي قبل ما يوصلك الطلب.</div></details>
       <details><summary>كم التوصيل؟</summary><div class="a">التوصيل مجاني لكل محافظات الأردن.</div></details>
       <details><summary>متى ألاحظ الفرق؟</summary><div class="a">أغلب عميلاتنا يلاحظن إن التساقط خف من أول أسبوع، والفرق يكمل خلال الشهر الأول. والكورس الكامل شهرين.</div></details>
@@ -467,7 +468,7 @@ var REVS=[
   var wb=document.getElementById('wabtn');function setwa(){wb.href=wa()}
   f.addEventListener('change',setwa);setwa();
   each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product'});if(window.mmTrack)mmTrack('mm_whatsapp_click',{mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'?'button':'number'})});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum,#igbtn');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product',content_category:t.id==='igbtn'?'instagram':'whatsapp'});if(window.mmTrack)mmTrack(t.id==='igbtn'?'mm_instagram_click':'mm_whatsapp_click',{mm_channel:t.id==='igbtn'?'instagram':'whatsapp',mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'||t.id==='igbtn'?'button':'number'})});
   document.querySelectorAll('.mainstore a').forEach(function(a){a.addEventListener('click',function(){if(window.mmTrack)mmTrack('mm_main_store_click',{})})});
 
   /* swipe stack (reviews + photos) */
