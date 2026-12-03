@@ -466,7 +466,19 @@ var REVS=[
   function price(){return q()==='2'?CFG.p1:CFG.p2}
   function sync(){var big=q()==='2';tot.textContent=price();document.getElementById('pmain').textContent=price();document.getElementById('bbp').textContent=price();document.getElementById('psub').textContent=big?'عبوة 200 مل · كورس شهرين':'عبوة 100 مل · تكفي شهر';document.getElementById('pbadge').textContent=big?'عبوة 200 مل':'عبوة 100 مل'}
   f.addEventListener('change',sync);sync();
-  function wa(){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أطلب ZERO.10 '+(q()==='2'?'عبوة 200 مل (كورس شهرين)':'عبوة 100 مل (شهر)')+' بـ'+price()+' د.أ للأردن')}
+  /* ad marker: one dot in a different place per ad (from utm_content = ad name), so each WhatsApp order shows its ad */
+  var ADK=(function(){var k='';try{var u=new URLSearchParams(location.search),c=(u.get('utm_content')||'')+'',src=u.get('utm_source')||'';
+    if(/JO-P1b|C5/.test(c))k='P1b';else if(/JO-P1a|C4/.test(c))k='P1a';else if(/JO-P2/.test(c))k='P2';else if(/JO-P3/.test(c))k='P3';else if(/JO-P4/.test(c))k='P4';else if(src==='meta-jo')k='X';
+    if(k){try{sessionStorage.setItem('mm_adk',k)}catch(e){}}else{try{k=sessionStorage.getItem('mm_adk')||''}catch(e){}}}catch(e){}return k})();
+  function wa(){var pk=q()==='2'?'عبوة 200 مل (كورس شهرين)':'عبوة 100 مل (شهر)',p=' بـ'+price()+' د.أ للأردن',g='السلام عليكم، ',b='أبي أطلب ZERO.10 ',m;
+    if(ADK==='P1b')m='السلام عليكم. '+b+pk+p;
+    else if(ADK==='P1a')m=g+b+pk.replace(' مل',' مل.')+p;
+    else if(ADK==='P2')m=g+b+pk+'.'+p;
+    else if(ADK==='P3')m=g+b+pk+p+'.';
+    else if(ADK==='P4')m=g+'أبي أطلب. ZERO.10 '+pk+p;
+    else if(ADK==='X')m=g+b+pk+p+'..';
+    else m=g+b+pk+p;
+    return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m)}
   var wb=document.getElementById('wabtn');function setwa(){wb.href=wa()}
   f.addEventListener('change',setwa);setwa();
   each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
