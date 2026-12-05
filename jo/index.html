@@ -69,6 +69,7 @@ section{padding:52px 0}
 .p-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
 .p-price strong{font-family:var(--f-head);font-size:34px;color:var(--red)}
 .p-price s{color:var(--muted);font-size:17px}
+.qo{color:var(--muted);font-weight:400;font-size:.8em;text-decoration:line-through}
 .p-price .off{background:var(--red-soft);color:var(--red);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .perks{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .perks li{background:var(--grey);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:700;color:var(--primary);display:flex;gap:8px;align-items:center}
@@ -290,8 +291,8 @@ fbq('init','1687034512985984');fbq('track','PageView');
       <div class="order" id="order">
         <h3>للطلب أو الاستفسار تواصلي معنا واتساب أو خاص إنستقرام</h3>
         <div class="qty">
-          <label><i class="tag">الكورس الكامل</i><input type="radio" name="q" value="2" checked><b>عبوة 200 مل</b><span><span class="js-p1">17</span> د.أ</span><small>كورس شهرين</small></label>
-          <label><input type="radio" name="q" value="1"><b>عبوة 100 مل</b><span><span class="js-p2">9</span> د.أ</span><small>تكفي شهر</small></label>
+          <label><i class="tag">الكورس الكامل</i><input type="radio" name="q" value="2" checked><b>عبوة 200 مل</b><span><s class="qo js-o1">20</s> <span class="js-p1">17</span> د.أ</span><small>كورس شهرين</small></label>
+          <label><input type="radio" name="q" value="1"><b>عبوة 100 مل</b><span><s class="qo js-o2">12</s> <span class="js-p2">9</span> د.أ</span><small>تكفي شهر</small></label>
         </div>
         <div class="total"><span>المجموع (التوصيل مجاني)</span><b><span id="tot">17</span> د.أ</b></div>
         <div class="chs"><a class="btn btn-wa btn-send" id="wabtn" href="#" target="_blank" rel="noopener">💬 تواصلي واتساب</a><a class="btn btn-ig" id="igbtn" href="https://ig.me/m/mishmash.saudi" target="_blank" rel="noopener">📩 تواصلي خاص إنستقرام</a></div>
@@ -447,7 +448,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
 
 <div class="buybar" id="buybar" aria-hidden="true">
   <div class="wrap">
-    <div class="bb-p"><b><span id="bbp">17</span> د.أ</b><small>توصيل مجاني · الدفع عند الاستلام</small></div>
+    <div class="bb-p"><b><s class="qo" id="bbo">20</s> <span id="bbp">17</span> د.أ</b><small>توصيل مجاني · الدفع عند الاستلام</small></div>
     <a class="btn btn-wa" href="#order" tabindex="-1">اطلبي الحين</a>
   </div>
 </div>
@@ -457,7 +458,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
 var CFG={
   wa:'966596064997',          /* واتساب المتجر بالصيغة الدولية بدون + */
   p1:17, p2:9,               /* السعر بالدينار: 200 مل / 100 مل */
-  old1:null, old2:null,       /* السعر قبل الخصم إن وجد */
+  old1:20, old2:12,       /* السعر قبل الخصم إن وجد */
   tiktok:'https://www.tiktok.com/@mishmash03',
   sheet:'https://script.google.com/macros/s/AKfycbxk54lX-HqUTK3iP6hCTjCFhoWabnonWpYfvnFti09u4k4TXt33-sRzvZoNFiQ9eS1eAA/exec'                    /* رابط Google Apps Script Web App (ينتهي بـ /exec). فاضي = ما يسجل */
 };
@@ -497,14 +498,14 @@ var REVS=[
   each('.js-p2',function(e){e.textContent=CFG.p2});
   each('.js-revcount',function(e){e.textContent=REVS.length});
   each('.js-tt',function(e){e.href=CFG.tiktok});
-  if(CFG.old1){each('.js-old1',function(e){e.textContent=CFG.old1+' د.أ'});each('.js-off1',function(e){e.hidden=false;e.textContent='خصم '+Math.round((1-CFG.p1/CFG.old1)*100)+'%'})}
+  each('.js-o1',function(e){e.textContent=CFG.old1||'';e.hidden=!CFG.old1});each('.js-o2',function(e){e.textContent=CFG.old2||'';e.hidden=!CFG.old2});
   fbq('track','ViewContent',{content_ids:['498315623'],content_type:'product',value:CFG.p1,currency:'JOD'});
 
   /* order form -> WhatsApp */
   var f=document.getElementById('order'),tot=document.getElementById('tot');
   function q(){return f.querySelector('input[name=q]:checked').value}
   function price(){return q()==='2'?CFG.p1:CFG.p2}
-  function sync(){var big=q()==='2';tot.textContent=price();document.getElementById('pmain').textContent=price();document.getElementById('bbp').textContent=price();document.getElementById('psub').textContent=big?'عبوة 200 مل · كورس شهرين':'عبوة 100 مل · تكفي شهر';document.getElementById('pbadge').textContent=big?'عبوة 200 مل':'عبوة 100 مل'}
+  function sync(){var big=q()==='2';tot.textContent=price();document.getElementById('pmain').textContent=price();document.getElementById('bbp').textContent=price();var o=big?CFG.old1:CFG.old2,bo=document.getElementById('bbo');bo.textContent=o||'';bo.hidden=!o;each('.js-old1',function(e){e.textContent=o?o+' د.أ':''});each('.js-off1',function(e){e.hidden=!o;if(o)e.textContent='خصم '+Math.round((1-price()/o)*100)+'%'});document.getElementById('psub').textContent=big?'عبوة 200 مل · كورس شهرين':'عبوة 100 مل · تكفي شهر';document.getElementById('pbadge').textContent=big?'عبوة 200 مل':'عبوة 100 مل'}
   f.addEventListener('change',sync);sync();
   /* ad marker: one dot in a different place per ad (from utm_content = ad name), so each WhatsApp order shows its ad */
   var ADK=(function(){var k='';try{var u=new URLSearchParams(location.search),c=(u.get('utm_content')||'')+'',src=u.get('utm_source')||'';
