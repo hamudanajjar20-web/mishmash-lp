@@ -612,7 +612,7 @@ var hay=[q.get('p'),q.get('utm_content'),q.get('ad'),q.get('utm_campaign')].filt
 var key='def';
 for(var i=0;i<KEYS.length&&key==='def';i++){for(var j=0;j<KEYS[i][1].length;j++){if(hay.indexOf(KEYS[i][1][j])>-1){key=KEYS[i][0];break;}}}
 var v=V[key];
-if(key!=='def'){document.getElementById('pain-hero').style.display='';var ks=document.querySelector('.ksa-jo');if(ks)ks.style.display='none';}
+if(key!=='def'){document.getElementById('pain-hero').style.display='';}
 document.getElementById('hero').innerHTML=
  '<div><span class="tag">'+v.tag+'</span><h1>'+v.h+'</h1><p class="sub">'+v.sub+'</p>'+(v.quote?'<p class="quote">'+v.quote+'</p>':'')+'</div>'+
  '<div><div class="media">'+v.media+'</div>'+
