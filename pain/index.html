@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ZERO.10 | مشماش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#023339;--primary-dark:#022b30;--primary-light:#285257;--reverse:#ceffff;--mint:#bff0ec;--bg:#fff;--grey:#f5f7f9;--line:#e5e9ec;--text:#222;--muted:#5f6b70;--f-head:"Alexandria",system-ui,sans-serif;--f-body:"Tajawal",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:84px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-head);line-height:1.35;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+.zero{font-family:var(--f-head);font-weight:800;direction:ltr;unicode-bidi:isolate}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:0;font-family:var(--f-body)}
+.btn-primary{background:var(--primary);color:#fff}
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);object-fit:cover}
+.logo b{font-family:var(--f-head);color:var(--primary)}
+.top .btn{min-height:40px;padding:8px 18px;font-size:15px;white-space:nowrap}
+.strip{background:var(--primary-dark);color:var(--reverse);text-align:center;font-size:14px;font-weight:700;padding:6px 12px}
+
+/* ===== أول شاشة (تتغير) ===== */
+.hero{padding:18px 0 30px;background:linear-gradient(180deg,#f2fbfa 0%,#fff 100%)}
+.hero .tag{display:inline-block;font-size:13.5px;font-weight:700;color:var(--primary-light);background:var(--mint);padding:3px 14px;border-radius:999px;margin-bottom:10px}
+.hero h1{font-size:clamp(30px,8vw,48px);color:var(--primary);font-weight:800}
+.hero .sub{font-size:17.5px;color:#33484c;margin:8px 0 14px}
+.hero .quote{background:#fff;border:1px solid var(--line);border-right:4px solid var(--primary);border-radius:14px;padding:10px 14px;font-size:16px;margin:0 0 14px;color:#2c3b3e}
+.hero .quote small{display:block;color:var(--muted);font-size:13px}
+.media{border-radius:22px;overflow:hidden;background:var(--grey);position:relative}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ba figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;top:10px;right:10px;background:rgba(2,51,57,.88);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px}
+.ba figure.aft figcaption{background:#fff;color:var(--primary)}
+.media .note{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#fff;color:var(--primary);font-weight:700;font-size:13.5px;padding:4px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.media>img{width:100%;aspect-ratio:1/.8;object-fit:cover;object-position:center 52%}
+.hrail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;background:#f3efe6}.hrail img{flex:0 0 82%;aspect-ratio:1/.8;object-fit:cover;object-position:center 52%;scroll-snap-align:start}
+.stack{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}.stack img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 30%}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tri img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.solo{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:18px 14px 0;background:linear-gradient(160deg,#e6f7f5,#fff)}
+.solo img{height:300px;width:auto}
+.chips{display:flex;flex-direction:column;gap:8px;padding-bottom:18px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:15px;font-weight:700;color:#7a2b2b;text-decoration:line-through;text-decoration-color:rgba(163,32,32,.6)}
+.chip.ok{color:var(--primary);text-decoration:none;background:var(--mint);border-color:var(--mint)}
+.proof{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.proof span{flex:1 1 30%;min-width:96px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;color:var(--muted);line-height:1.4}
+.proof b{display:block;font-family:var(--f-head);font-size:19px;color:var(--primary)}
+.hero .cta{display:flex;margin-top:16px}
+.hero .cta .btn{flex:1}
+.hero .small{font-size:13.5px;color:var(--muted);text-align:center;margin-top:6px}
+@media(min-width:860px){.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.hero{padding:40px 0}}
+
+/* ===== الثابت ===== */
+.sec-h{text-align:center;margin-bottom:22px}
+.sec-h h2{font-size:clamp(23px,4vw,32px);color:var(--primary)}
+.sec-h p{color:var(--muted);margin:6px 0 0}
+.prod{background:var(--grey);border-radius:24px;padding:20px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.prod img{height:170px;width:auto;margin:auto}
+.prod h3{color:var(--primary);font-size:20px}
+.prod ul{margin:6px 0 0;padding:0 18px 0 0;font-size:15.5px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.rail img{flex:0 0 78%;max-width:340px;border-radius:18px;scroll-snap-align:center;border:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;counter-increment:s}
+.steps li:before{content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:grid;place-items:center;font-family:var(--f-head)}
+.steps b{display:block;color:var(--primary)}
+.steps span{font-size:15px;color:var(--muted)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 14px}
+.faq summary{cursor:pointer;font-weight:700;color:var(--primary);padding:12px 0}
+.faq .a{padding:0 0 12px;color:#3b4a4d}
+.final{text-align:center;background:var(--primary);color:#fff;border-radius:24px;padding:30px 18px}
+.final h2{color:#fff;font-size:26px;margin-bottom:12px}
+.final .btn{background:#fff;color:var(--primary)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 0}
+.buybar{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 14px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.buybar .btn{width:100%;min-height:50px}
+.testbadge{position:fixed;top:66px;left:8px;z-index:60;background:#ffe9a8;color:#5a4300;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;opacity:.92}
+</style>
+</head>
+<body>
+<div class="strip">نسخة تجريبية · بخاخ الفروة اليومي · بدون مواد حافظة</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><img src="https://cdn.files.salla.network/theme/710748088/6585776d-1f1c-40a1-881c-8db290044617.webp" alt="مشماش"><b>مشماش</b></a>
+  <a class="btn btn-primary js-buy" href="#">اطلبي من المتجر</a>
+</div></header>
+
+<main>
+<!-- ===== أول شاشة: تتعبّى حسب نقطة الألم ===== -->
+<section class="hero"><div class="wrap" id="hero"></div></section>
+
+<!-- ===== من هنا وتحت ثابت لكل الروابط ===== -->
+<section><div class="wrap" style="max-width:720px">
+  <div class="prod">
+    <img src="../assets/bottle-cut.webp" alt="عبوة ZERO.10">
+    <div>
+      <h3><span class="zero">ZERO.10</span> بخاخ الفروة اليومي</h3>
+      <ul>
+        <li>عبوة 200 مل = كورس شهرين</li>
+        <li>رشة على الفروة، ما يحتاج تدليك</li>
+        <li>خفيف، ما يدهّن ولا يحتاج غسيل</li>
+        <li>بدون مواد حافظة</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>قبل وبعد <span class="zero">ZERO.10</span></h2><p>صور عميلاتنا بعد شهر، بدون فلتر، ونشرناها بموافقتهن.</p></div>
+  <div class="rail">
+    <img src="../jo/img/m1.webp" alt="قبل وبعد" loading="lazy"><img src="../jo/img/m2.webp" alt="قبل وبعد" loading="lazy"><img src="../jo/img/m3.webp" alt="قبل وبعد" loading="lazy"><img src="../jo/img/m4.webp" alt="قبل وبعد" loading="lazy"><img src="../jo/img/m5.webp" alt="قبل وبعد" loading="lazy"><img src="../jo/img/m6.webp" alt="قبل وبعد" loading="lazy"><img src="../jo/img/m7.webp" alt="قبل وبعد" loading="lazy">
+  </div>
+</div></section>
+
+<section style="background:var(--grey)"><div class="wrap" style="max-width:720px">
+  <div class="sec-h"><h2>طريقة الاستخدام</h2></div>
+  <ol class="steps">
+    <li><div><b>رشّي على الفروة</b><span>مرة باليوم، على الفروة نفسها مو على أطراف الشعر.</span></div></li>
+    <li><div><b>خليه يتوزع لحاله</b><span>ما يحتاج تدليك ولا فرك، الرشة تتوزع على الفروة بنفسها.</span></div></li>
+    <li><div><b>ولا تغسلينه</b><span>ما يدهّن ولا له ريحة، فتقدرين تستخدمينه أي وقت وتطلعين عادي.</span></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap" style="max-width:720px">
+  <div class="sec-h"><h2>أسئلتكم قبل الطلب</h2></div>
+  <div class="faq">
+    <details><summary>متى ألاحظ الفرق؟</summary><div class="a">النتيجة تبدأ من أول شهر، والكورس الكامل شهرين.</div></details>
+    <details><summary>يدهّن الشعر أو له ريحة؟</summary><div class="a">لا. خفيف زي الماء، ما يدهّن ولا له ريحة، وما يحتاج غسيل بعده.</div></details>
+    <details><summary>ينفع للحامل والمرضع وللبنات الصغار؟</summary><div class="a">إيه، يناسب الحامل والمرضع، والكبار والصغار.</div></details>
+    <details><summary>شعري مصبوغ أو أستخدم حناء وزيوت، ينفع؟</summary><div class="a">إيه، يناسب الشعر المصبوغ، وما يتعارض مع الحناء والزيوت.</div></details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap" style="max-width:720px">
+  <div class="final"><h2>جاهزة تبدين مع <span class="zero">ZERO.10</span>؟</h2><a class="btn js-buy" href="#">اطلبي من المتجر</a></div>
+</div></section>
+</main>
+<footer>© مشماش Mishmash</footer>
+<div class="buybar"><a class="btn btn-primary js-buy" href="#">اطلبي <span class="zero">ZERO.10</span> من المتجر</a></div>
+
+<script>
+/* كل نقطة ألم = أول شاشة. الباقي ثابت.
+   الصفحة تقرا: ?p=fit|money|part|old  أو  utm_content / ad (اسم الإعلان من {{ad.name}}) وتدور فيه على كلمة. */
+var V={
+ fit:{tag:'صور عميلات حقيقية',h:'ينفع لحالتي؟',
+  sub:'قارني حالتك بحالات عميلاتنا، قبل وبعد شهر.',
+  quote:null,
+  media:'<div class="hrail"><img src="../jo/img/m5.webp" alt="قبل وبعد"><img src="../jo/img/m1.webp" alt="قبل وبعد"><img src="../jo/img/m3.webp" alt="قبل وبعد"><img src="../jo/img/m6.webp" alt="قبل وبعد"></div><span class="note">اسحبي وشوفي حالات ثانية ←</span>'},
+ money:{tag:'قبل ما تطلبين',h:'خايفة تضيعين فلوسك؟',
+  sub:'حقك تخافين بعد كل اللي جربتيه. عشان كذا نوريك الدليل قبل ما تطلبين.',
+  quote:'«راحت فلوسي على اشياء كثير مافادت»<small>عميلة من عميلاتنا، قبل ما تجرب ZERO.10</small>',
+  media:'<img src="../jo/img/m2.webp" alt="قبل وبعد شهر">',
+  proof:true},
+ part:{tag:'عميلة من عميلاتنا',h:'مفرقك صار يوسع؟',
+  sub:'هذا مفرق عميلة من عميلاتنا، قبل وبعد شهر.',
+  quote:null,
+  media:'<div class="ba"><figure><img src="../jo/img/c1-before.webp" alt=""><figcaption>قبل</figcaption></figure><figure class="aft"><img src="../jo/img/c1-after.webp" alt=""><figcaption>بعد شهر</figcaption></figure></div><span class="note">نفس العميلة · بدون فلتر</span>'},
+ old:{tag:'وش اللي يفرق؟',h:'ليش تركتي اللي قبل؟',
+  sub:'إذا تعبتي من الريحة والدهن والتدليك، <span class="zero">ZERO.10</span> رشة على الفروة وتمشين.',
+  quote:'«اكره الزيوت والحمدلله هذا انقذني»<small>تقييم عميلة في متجرنا</small>',
+  media:'<div class="solo"><div class="chips"><span class="chip">ريحة الزيوت</span><span class="chip">شعر مدهّن</span><span class="chip">تدليك كل يوم</span><span class="chip">خلطات تتعبك</span><span class="chip ok">رشة وتمشين ✓</span></div><img src="../assets/bottle-cut.webp" alt="عبوة ZERO.10"></div>'},
+ def:{tag:'بخاخ الفروة اليومي',h:'شعرك يستاهل روتين ما يتعبك',
+  sub:'رشة وحدة على الفروة كل يوم. خفيف، ما يدهّن، وما يحتاج تدليك.',
+  quote:null,
+  media:'<img src="../jo/img/m4.webp" alt="قبل وبعد شهر">'}
+};
+var KEYS=[['fit',['fit','ينفع','حالتي']],['money','money,فلوس,اضيع,أضيع'.split(',')],['part','part,مفرق,يوسع'.split(',')],['old','old,تركت,اللي قبل'.split(',')]];
+var q=new URLSearchParams(location.search);
+var hay=[q.get('p'),q.get('utm_content'),q.get('ad'),q.get('utm_campaign')].filter(Boolean).join(' ').toLowerCase();
+var key='def';
+for(var i=0;i<KEYS.length&&key==='def';i++){for(var j=0;j<KEYS[i][1].length;j++){if(hay.indexOf(KEYS[i][1][j])>-1){key=KEYS[i][0];break;}}}
+var v=V[key];
+document.getElementById('hero').innerHTML=
+ '<div><span class="tag">'+v.tag+'</span><h1>'+v.h+'</h1><p class="sub">'+v.sub+'</p>'+(v.quote?'<p class="quote">'+v.quote+'</p>':'')+'</div>'+
+ '<div><div class="media">'+v.media+'</div>'+
+ (v.proof?'<div class="proof"><span><b>4.5★</b>تقييم المنتج في متجرنا</span><span><b>+14</b>عميلة طلبته 5 مرات وأكثر</span><span><b>أقل من 1%</b>طلبات رجّعوها</span></div>':'')+
+ '<div class="cta"><a class="btn btn-primary js-buy" href="#">اطلبي <span class="zero">ZERO.10</span> من المتجر</a></div><p class="small">عبوة 200 مل · كورس شهرين</p></div>';
+var STORE='https://mishmash-sa.com/ar/%D8%A8%D8%AE%D8%A7%D8%AE-zero10-%D9%87%D9%8A%D8%AF%D8%B1%D9%88%D8%B3%D9%88%D9%84-%D9%84%D8%AA%D8%B3%D8%A7%D9%82%D8%B7-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1-%D9%88%D8%AA%D9%83%D8%AB%D9%8A%D9%81%D9%87-%D9%85%D8%B4%D9%85%D8%A7%D8%B4/p498315623';
+var link=STORE+'?utm_source='+encodeURIComponent(q.get('utm_source')||'lp-pain-test')+'&utm_medium='+encodeURIComponent(q.get('utm_medium')||'referral')+'&utm_content='+encodeURIComponent(q.get('utm_content')||q.get('ad')||('pain-'+key));
+document.querySelectorAll('.js-buy').forEach(function(a){a.href=link;});
+document.documentElement.setAttribute('data-pain',key);
+</script>
+</body>
+</html>
