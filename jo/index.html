@@ -203,6 +203,7 @@ details .a{padding:0 18px 16px;color:var(--muted)}
 footer{background:var(--primary-dark);color:#a9c3c6;font-size:14px;padding:22px 0;text-align:center}
 footer a{color:#fff}
 
+.wabox{max-width:460px;margin:18px auto 0;background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(2,51,57,.12);text-align:center}.wabox p,.ksa-jo .wabox p,.final .wabox p{margin:0 0 10px;max-width:none;font-weight:700;color:var(--primary);font-size:17px}.wabig{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border-radius:999px;background:var(--wa);color:#fff;font-size:20px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(31,170,89,.35)}.wacopy{display:block;width:100%;margin-top:10px;padding:12px;border:2px dashed var(--wa);border-radius:14px;background:#e9f9ef;color:#0b6b35;font-size:22px;font-weight:800;letter-spacing:1px;cursor:pointer;font-family:inherit}.wahint{display:block;margin-top:6px;color:var(--muted);font-size:13px}
 .buybar{position:fixed;inset-inline:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(2,51,57,.1);transform:translateY(110%);transition:transform .3s}
 .buybar.on{transform:none}
 .buybar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
@@ -272,6 +273,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
   <div class="flags" aria-hidden="true">🇸🇦 ✈️ 🇯🇴</div>
   <h2>من السعودية للأردن 🤍</h2>
   <p>بعد طلبات كثير من عميلاتنا، صار <b>ZERO.10</b> يوصلك للأردن.<br>منتج سعودي، يوصل لين باب بيتك مجاناً والدفع عند الاستلام.</p>
+  <div class="wabox"><p>تقدري تطلبي من خلال التواصل معنا واتساب</p><a class="wabig js-wabig" href="#" target="_blank" rel="noopener">💬 اطلبي عن طريق واتساب</a><button type="button" class="wacopy js-copy" dir="ltr">+966 59 606 4997</button><small class="wahint">اضغطي على الرقم وينسخ لك</small></div>
 </section>
 <!-- 1) المنتج + الطلب -->
 <section class="prod" aria-labelledby="h1">
@@ -454,6 +456,7 @@ fbq('init','1687034512985984');fbq('track','PageView');
     <h2 id="fin-h">جاهزة تبدين مع <span class="zero">ZERO.10</span>؟</h2>
     <p>عبوة 200 مل = كورس شهرين بـ<span class="js-p1">17</span> د.أ. توصيل مجاني والدفع عند الاستلام.</p>
     <a class="btn btn-wa" href="#order">اطلبي الحين</a>
+    <div class="wabox"><p>تقدري تطلبي من خلال التواصل معنا واتساب</p><a class="wabig js-wabig" href="#" target="_blank" rel="noopener">💬 اطلبي عن طريق واتساب</a><button type="button" class="wacopy js-copy" dir="ltr">+966 59 606 4997</button><small class="wahint">اضغطي على الرقم وينسخ لك</small></div>
   </div>
 </section>
 </main>
@@ -538,6 +541,15 @@ var REVS=[
   f.addEventListener('change',setwa);setwa();
   each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum,#igbtn');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product',content_category:t.id==='igbtn'?'instagram':'whatsapp'});if(window.mmTrack)mmTrack(t.id==='igbtn'?'mm_instagram_click':'mm_whatsapp_click',{mm_channel:t.id==='igbtn'?'instagram':'whatsapp',mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'||t.id==='igbtn'?'button':'number'})});
+  /* أزرار واتساب الكبيرة فوق وتحت + نسخ الرقم */
+  function setbig(){each('.js-wabig',function(e){e.href=wa()})}f.addEventListener('change',setbig);setbig();
+  function cpy(n,t){var o=t.textContent,ok=function(){t.textContent='تم نسخ الرقم ✓';setTimeout(function(){t.textContent=o},1800)};
+    var fb=function(){try{var ta=document.createElement('textarea');ta.value=n;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()}catch(y){}};
+    try{navigator.clipboard.writeText(n).then(ok,fb)}catch(x){fb()}}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.js-wabig,.js-copy');if(!t)return;var cp=t.classList.contains('js-copy');
+    if(cp)cpy('+'+CFG.wa,t);
+    try{if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product',content_category:cp?'whatsapp_copy':'whatsapp'})}catch(x){}
+    try{if(window.mmTrack)mmTrack(cp?'mm_whatsapp_copy':'mm_whatsapp_click',{mm_channel:'whatsapp',mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:cp?'copy':'big_button'})}catch(x){}});
   /* order form -> Google Sheet (same Apps Script as before) + confirmation */
   /* الجوال: نقبل أرقام عربية أو فارسية أو إنجليزية، ونحوّلها لإنجليزية، والشرط بس 10 أرقام */
   function dig(v){return (v||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/\D/g,'')}
