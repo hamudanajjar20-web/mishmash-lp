@@ -539,13 +539,15 @@ var REVS=[
   each('.js-wanum',function(e){e.href='https://wa.me/'+CFG.wa});
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#wabtn,.js-wanum,#igbtn');if(!t)return;if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product',content_category:t.id==='igbtn'?'instagram':'whatsapp'});if(window.mmTrack)mmTrack(t.id==='igbtn'?'mm_instagram_click':'mm_whatsapp_click',{mm_channel:t.id==='igbtn'?'instagram':'whatsapp',mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD',mm_where:t.id==='wabtn'||t.id==='igbtn'?'button':'number'})});
   /* order form -> Google Sheet (same Apps Script as before) + confirmation */
+  /* الجوال: نقبل أرقام عربية أو فارسية أو إنجليزية، ونحوّلها لإنجليزية، والشرط بس 10 أرقام */
+  function dig(v){return (v||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/\D/g,'')}
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     var bad=null;['fn','fp','fc','fa'].forEach(function(id){var el=document.getElementById(id),v=el.value.trim(),ok=v.length>1;
-      if(id==='fp')ok=/^(\+?962|0)?7[789]\d{7}$/.test(v.replace(/[\s-]/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}));
+      if(id==='fp')ok=dig(v).length===10;
       el.classList.toggle('err',!ok);if(!ok&&!bad)bad=el});
     if(bad){bad.focus();return}
-    var nm=document.getElementById('fn').value.trim(),ph=document.getElementById('fp').value.trim(),ct=document.getElementById('fc').value,ad=document.getElementById('fa').value.trim();
+    var nm=document.getElementById('fn').value.trim(),ph=dig(document.getElementById('fp').value),ct=document.getElementById('fc').value,ad=document.getElementById('fa').value.trim();
     var msg='السلام عليكم، أبي أطلب ZERO.10\n• الكمية: '+(q()==='2'?'عبوة 200 مل (كورس شهرين)':'عبوة 100 مل (شهر)')+'\n• المجموع: '+price()+' د.أ (التوصيل مجاني، الدفع عند الاستلام)\n• الاسم: '+nm+'\n• الجوال: '+ph+'\n• المحافظة: '+ct+'\n• العنوان: '+ad;
     /* 1) أول شي نبدّل الشاشة لرسالة التأكيد، عشان ما يوقفها أي خطأ في التتبع أو الإرسال */
     var dn=document.getElementById('done');
