@@ -547,13 +547,18 @@ var REVS=[
     if(bad){bad.focus();return}
     var nm=document.getElementById('fn').value.trim(),ph=document.getElementById('fp').value.trim(),ct=document.getElementById('fc').value,ad=document.getElementById('fa').value.trim();
     var msg='السلام عليكم، أبي أطلب ZERO.10\n• الكمية: '+(q()==='2'?'عبوة 200 مل (كورس شهرين)':'عبوة 100 مل (شهر)')+'\n• المجموع: '+price()+' د.أ (التوصيل مجاني، الدفع عند الاستلام)\n• الاسم: '+nm+'\n• الجوال: '+ph+'\n• المحافظة: '+ct+'\n• العنوان: '+ad;
+    /* 1) أول شي نبدّل الشاشة لرسالة التأكيد، عشان ما يوقفها أي خطأ في التتبع أو الإرسال */
+    var dn=document.getElementById('done');
+    try{document.getElementById('dn').textContent=nm;document.getElementById('dwa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg)}catch(e){}
+    f.hidden=true;f.style.display='none';dn.hidden=false;dn.style.display='block';
+    try{dn.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){try{dn.scrollIntoView()}catch(x){}}
+    /* 2) بعدها نسجل الطلب بالشيت ونطلق التتبع، كل واحد لحاله */
+    var sz=q()==='2',pr=price();
     if(CFG.sheet){var d;try{var u=new URLSearchParams(location.search),sr=u.get('utm_source')||'',cn=u.get('utm_content')||'';
-      d=new URLSearchParams({name:nm,phone:ph,city:ct,addr:ad,size:q()==='2'?'200 مل':'100 مل',price:price(),src:(sr||'direct')+(cn?' | '+cn:'')});
+      d=new URLSearchParams({name:nm,phone:ph,city:ct,addr:ad,size:sz?'200 مل':'100 مل',price:pr,src:(sr||'direct')+(cn?' | '+cn:'')});
       fetch(CFG.sheet,{method:'POST',mode:'no-cors',body:d,keepalive:true}).catch(function(){try{navigator.sendBeacon&&navigator.sendBeacon(CFG.sheet,d)}catch(e){}})}catch(e){try{d&&navigator.sendBeacon(CFG.sheet,d)}catch(x){}}}
-    if(window.fbq)fbq('track','Contact',{value:price(),currency:'JOD',content_name:q()==='2'?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product',content_category:'form'});
-    if(window.mmTrack)mmTrack('mm_form_submit',{mm_channel:'form',mm_size:q()==='2'?'200ml':'100ml',value:price(),currency:'JOD'});
-    document.getElementById('dn').textContent=nm;document.getElementById('dwa').href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg);
-    f.hidden=true;var dn=document.getElementById('done');dn.hidden=false;dn.scrollIntoView({behavior:'smooth',block:'center'});
+    try{if(window.fbq)fbq('track','Contact',{value:pr,currency:'JOD',content_name:sz?'ZERO.10 200ml':'ZERO.10 100ml',content_ids:['498315623'],content_type:'product',content_category:'form'})}catch(e){}
+    try{if(window.mmTrack)mmTrack('mm_form_submit',{mm_channel:'form',mm_size:sz?'200ml':'100ml',value:pr,currency:'JOD'})}catch(e){}
   });
   document.querySelectorAll('.mainstore a').forEach(function(a){a.addEventListener('click',function(){if(window.mmTrack)mmTrack('mm_main_store_click',{})})});
 
