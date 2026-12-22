@@ -127,6 +127,7 @@ a{color:inherit}
 .box.yes li i{color:var(--peach)}
 .quote{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:15px}
 .quote span{display:block;font-size:13px;opacity:.65;margin-top:6px}
+.vnote{display:block;margin-top:8px;padding:7px 10px;border-radius:10px;background:#f2efe6;border-right:3px solid var(--peach);font-size:13px;color:#5a5f5b;line-height:1.6}
 .ba{list-style:none;margin:0 -14px;padding:0 14px 8px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start}
 .ba li{flex:0 0 86%;scroll-snap-align:start;background:#fff;border-radius:16px;padding:10px}
 .ba .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -317,7 +318,7 @@ fbq('track','ViewContent',{content_ids:['498315623'],content_type:'product',valu
           <h3>بنات قالوا لهن <span>وراثي</span></h3>
           <div class="quote">«استخدمته اسبوعين والله ماتوقعت التساقط بيوقف لأن اعاني من تساقط وراثي»<span>مريم، سكاكا · تقييم منشور في المتجر</span></div>
           <div class="quote">«لاحظو على شعري انو تغير لان عندي صلع وراثي… طلع لي بيبي هير كثير وطالللل»<span>رانيا، الخرج · تقييم منشور في المتجر</span></div>
-          <div class="quote">«المنتج بطل لكن يبغى لكم صبر على ما تطلع النتيجة انا بديت احس بالفرق من العلبة الثانية»<span>نوف، المدينة المنورة · تقييم منشور في المتجر</span></div>
+          <div class="quote">«المنتج بطل لكن يبغى لكم صبر على ما تطلع النتيجة انا بديت احس بالفرق من العلبة الثانية»<span>نوف، المدينة المنورة · تقييم منشور في المتجر</span><small class="vnote">وقتها كانت العبوة 50 مل والكورس عبوتين، يعني بدت تحس بالفرق من الأسبوع الثاني تقريبًا. الحين العبوة 200 مل.</small></div>
         </div>
 
         <div class="d-sec bt tk">
@@ -523,7 +524,7 @@ document.querySelectorAll('a[href^="https://mishmash-sa.com"]').forEach(a=>{if(a
 const R=[
  {n:"رانيا",c:"الخرج",s:5,t:"يشهد الله علي بكل كلمه اقولها من قوة ما اني استفدت وتغير شعري المنتج الوحيد اللي مستمره اطلبه كل ما يخلص كثييير لاحظو على شعري انو تغير لان عندي صلع وراثي وما بقيت أحد الا وعلمته عليه امشي واعلم وافيد اي شخص يعاني سواءًا بالدوام ولا برى الدوام حتى اخوي كان مو مصدقني بس لما شاف النتيجه راح على طول طلب وفرق مع شعره صار صحي وكثف من بعدها صار يصدقني بأي شيء امدحه له 😂 على كثر ما شريت وجربت وخسرت على شعري كثييير الا ان هذا المنتج حلال فيه كل ريال بستمر عليه باذن الله لين يكثف شعري اكثر وأكثر لانه فرق فرق كبيييييييير طلع لي بيبي هير كثير وطالللل وشعري من تحت كان قليل وصار كثيف شوي وكمان لاحظت شعري طال بعد سنين كان واقف طوله🙏🏼\nبالدوام كنت استحي لما احد يكلمني ويجلس يطالع صلعتي اللي تلمع اقسم بالله نفسيتي كانت 💔💔💔💔 لكن يشهد الله علي ان ثقتييي رجعت بعد الله بسبب منتجكم الله يسعدكم ويرزقكم ويوفقكم شكرًا شكرًا يارب تستمرون وتكبرون أكثر ولا تنقطعون ابدًا ولا يخلص المنتج رعبي لو خلص ولا اخذت لي كميه احتياط 😭"},
  {n:"مريم",c:"سكاكا",s:5,t:"ما شاء الله تبارك الرحمن فعلا المنتج زي السحر استخدمته اسبوعين والله ماتوقعت التساقط بيوقف لأن اعاني من تساقط وراثي"},
- {n:"نوف",c:"المدينة المنورة",s:5,t:"المنتج بطل لكن يبغى لكم صبر على ما تطلع النتيجة انا بديت احس بالفرق من العلبة الثانية"},
+ {n:"نوف",c:"المدينة المنورة",s:5,nt:"وقتها كانت العبوة 50 مل والكورس عبوتين، يعني بدت تحس بالفرق من الأسبوع الثاني تقريبًا. الحين العبوة 200 مل.",t:"المنتج بطل لكن يبغى لكم صبر على ما تطلع النتيجة انا بديت احس بالفرق من العلبة الثانية"},
  {n:"شهد",c:"جعرانة",s:5,t:"المنتج مره رهيب ماشاءالله انا شعري مره خفيف وشفت المنتج بالصدفه وجربته من اول شهر ماشاءالله لاحظت البيبي هير طالع منتج فوق التقيم"},
  {n:"هديل",c:"جدة",s:5,t:"المنتج رائع"},
  {n:"نوف",c:"تبوك",s:5,t:"تبارك الرحمن المنتج رائع ثالث مره اطلب ✅"},
@@ -564,6 +565,7 @@ function card(r){
   const st=document.createElement('div');st.className='st';st.setAttribute('aria-label',r.s+' من 5');st.textContent='★'.repeat(r.s)+'☆'.repeat(5-r.s);
   const p=document.createElement('p');p.textContent=r.t;
   a.append(w,st,p);
+  if(r.nt){const n=document.createElement('small');n.className='vnote';n.textContent=r.nt;a.append(n)}
   if(r.t.length>230){p.className='clamp';const m=document.createElement('button');m.type='button';m.className='more';m.textContent='اقرئي التقييم كامل';m.onclick=()=>{p.classList.remove('clamp');m.remove()};a.append(m)}
   return a;
 }
